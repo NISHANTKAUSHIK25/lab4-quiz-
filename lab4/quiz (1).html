@@ -24,14 +24,10 @@
   </main>
 
   <script>
-    // Show the saved high score (local storage can be blocked, so use try/catch)
     try {
       const best = localStorage.getItem("quizHighScore");
       if (best) document.getElementById("best").textContent = "Best score: " + best;
     } catch (e) {}
-
-    // Load and run quiz.js only when the button is clicked,
-    // so the page is fully drawn before the pop-ups appear
     document.getElementById("startBtn").addEventListener("click", function () {
       const s = document.createElement("script");
       s.src = "quiz.js";
